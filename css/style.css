@@ -152,28 +152,36 @@ ul { padding: 0; list-style: none; }
 .step p { font-size: 1.125rem; line-height: 1.3; letter-spacing: -.3px; }
 
 /* ---------- destinations ---------- */
-.dest { padding-bottom: 0; }
+.dest { padding-bottom: 0; overflow: clip; }
 .dest .intro { padding-bottom: 0; }
 .dest__lead { margin-top: 2.25rem; max-width: 38rem; }
 .map {
-  position: relative; height: 46rem; margin-top: -4rem;
-  background:
-    radial-gradient(60% 55% at 55% 50%, #0d2e37 0, transparent 100%),
-    radial-gradient(circle, #ffffff14 1px, transparent 1.5px) 0 0 / 1.75rem 1.75rem;
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 88%, transparent);
+  position: relative; width: min(100% - var(--pad) * 2, 72rem); margin: -1rem auto 0; aspect-ratio: var(--ratio);
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
 }
+.map > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tick { position: absolute; font-size: .625rem; letter-spacing: .04em; color: #ffffff40; font-variant-numeric: tabular-nums; }
+.tick--lat { left: 0; top: var(--y); transform: translateY(-50%); }
+.tick--lon { bottom: 7%; left: var(--x); transform: translateX(-50%); }
 .dot {
-  position: absolute; left: calc(18% + var(--x) * .62); top: calc(20% + var(--y) * .66);
+  position: absolute; left: var(--x); top: var(--y); margin: -.1875rem 0 0 -.1875rem;
   width: .375rem; height: .375rem; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 .3rem #fb982622, 0 0 1.5rem .5rem #fb982633;
+  box-shadow: 0 0 0 .25rem #fb982626, 0 0 1.5rem .5rem #fb982640;
 }
-.dot--lg { width: .625rem; height: .625rem; }
+.dot--lg { width: .625rem; height: .625rem; margin: -.3125rem 0 0 -.3125rem; }
 .dot--lg::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); animation: ping 3.2s ease-out infinite; animation-delay: calc(var(--i, 0) * .4s); }
 @keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(5); opacity: 0; } }
-.dot i { position: absolute; left: 1.3rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .8125rem; font-weight: 500; letter-spacing: -.2px; color: var(--w60); white-space: nowrap; }
-.dot--lg i { color: var(--w); }
-.dot[data-left] i { left: auto; right: 1rem; }
+.dot i {
+  position: absolute; left: 1.4rem; top: 50%; transform: translateY(-50%); display: grid; gap: .2rem;
+  font-style: normal; font-size: .8125rem; font-weight: 500; letter-spacing: -.2px; color: var(--w60); white-space: nowrap;
+  text-shadow: 0 0 .75rem var(--bg), 0 0 .25rem var(--bg);
+}
+.dot i::before { content: ""; position: absolute; right: calc(100% + .3rem); top: 50%; width: .55rem; height: 1px; background: var(--w40); }
+.dot--lg i { color: var(--w); font-size: .9375rem; }
+.dot small { font-size: .625rem; font-weight: 400; letter-spacing: .04em; color: var(--w40); font-variant-numeric: tabular-nums; }
+.dot[data-left] i { left: auto; right: 1.4rem; text-align: right; }
+.dot[data-left] i::before { right: auto; left: calc(100% + .3rem); }
 
 /* ---------- how ---------- */
 .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; padding: 0 var(--pad) 1.5rem; }
@@ -300,10 +308,11 @@ ul { padding: 0; list-style: none; }
   .step b { font-size: 2.25rem; }
   .step p { font-size: 1rem; }
 
-  .map { height: 32rem; margin-top: -1rem; }
-  .dot { left: calc(4% + var(--x) * .78); }
-  .dot i { font-size: .75rem; left: .9rem; }
-  .dot[data-left] i { right: auto; left: 50%; top: 1.1rem; transform: translateX(-50%); }
+  .map { width: 100%; margin-top: 0; }
+  .dot i, .dot--lg i { font-size: .6875rem; left: .9rem; }
+  .dot[data-left] i { left: auto; right: .9rem; }
+  .dot[data-mleft] i { left: auto; right: -1.5rem; top: auto; bottom: 1.1rem; transform: none; }
+  .dot i::before, .dot small, .tick, .dot:not(.dot--lg) i { display: none; }
 
   .how { grid-template-columns: 1fr 1fr; gap: 3rem 1.25rem; }
   .how__icon { margin-bottom: 2.5rem; }
