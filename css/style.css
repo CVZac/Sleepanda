@@ -53,7 +53,7 @@ ul { padding: 0; list-style: none; }
 @keyframes drift { from { transform: scale(1.08); } }
 .hero__inner { position: relative; z-index: 1; text-align: center; padding: 0 1.25rem; display: grid; justify-items: center; }
 .hero__word {
-  font-size: clamp(5.5rem, 16vw, 14.5rem); font-weight: 500; line-height: .82; letter-spacing: -.065em;
+  font-size: clamp(3.25rem, 15.5vw, 15rem); font-weight: 500; line-height: 1; letter-spacing: -.065em; white-space: nowrap;
   animation: rise 1.2s var(--ease) .1s both;
 }
 .hero__sub {
@@ -286,6 +286,7 @@ ul { padding: 0; list-style: none; }
 
   .hero { align-items: start; }
   .hero__inner { height: 100%; padding: 30svh var(--pad) 1.5rem; grid-template-rows: auto auto 1fr; width: 100%; }
+  .hero__word { font-size: 18.5vw; }
   .hero__sub { font-size: 1.1875rem; letter-spacing: -.8px; max-width: 20rem; margin-top: 1rem; }
   .hero .btn { align-self: end; width: 100%; justify-content: center; }
 

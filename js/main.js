@@ -40,6 +40,22 @@
     clips.forEach(v => vo.observe(v));
   }
 
+  // Hero word changes on each cut of the montage, read from the video clock so it never drifts
+  const word = document.querySelector('.hero__word [data-words]');
+  const film = document.querySelector('.hero__bg');
+  if (word && film) {
+    const words = word.dataset.words.split(',');
+    const cut = parseFloat(word.dataset.cut);
+    let shown = 0;
+    const sync = () => {
+      const i = Math.floor((film.currentTime + 0.02) / cut) % words.length;
+      if (i !== shown) { shown = i; word.textContent = words[i]; }
+      if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(sync);
+      else requestAnimationFrame(sync);
+    };
+    sync();
+  }
+
   document.querySelectorAll('.dot--lg').forEach((d, i) => d.style.setProperty('--i', i));
 
   // "Explore Journey" preselects that journey in the enquiry form
