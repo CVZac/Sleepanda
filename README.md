@@ -16,24 +16,27 @@ Then open http://localhost:8000. Deploy by pointing any static host (Cloudflare 
 - `index.html` — all sections and copy
 - `css/style.css` — design tokens at the top (`:root`)
 - `js/main.js` — nav, scroll reveal, enquiry form (opens the visitor's mail client; set `CONTACT`)
-- `assets/img/` — imagery, one file per slot
-- `tools/make-placeholders.js` — regenerates the placeholder artwork
+- `assets/img/` — stills and video poster frames
+- `assets/video/` — short muted loops (720–1280px wide, about 4 MB in total); they play only while on screen
 
-## Replacing the placeholder imagery
+## Media
 
-Every image in `assets/img/` is generated placeholder art. Drop a real photo in with the same base name and
-update the extension in `index.html` (e.g. `hero.svg` → `hero.jpg`).
+All media comes from the Sleepanda asset library (Pexels stock), re-encoded for the web. Each slot is one
+base name: `assets/video/<slot>.mp4` plus its poster `assets/img/<slot>.jpg`. To swap a slot, replace both files.
 
-| Slot | Crop | Suggested width |
-| --- | --- | --- |
-| `hero` | landscape, full screen | 2400px |
-| `program-sleep`, `program-qi`, `program-longevity` | portrait 10:11 | 1000px |
-| `about` | 5:4 | 1400px |
-| `journey-*` (6) | portrait 15:16 | 900px |
-| `combine` | landscape 4:3, calm upper half for text | 2400px |
-| `practitioner-1..4` | near square, subject centred | 700px |
-| `footer` | panorama 4:1 | 2400px |
+| Slot | Used for |
+| --- | --- |
+| `hero` (still) | Opening screen |
+| `prog-prelude`, `prog-signature`, `prog-deep` | The three programme lengths |
+| `about` | About section |
+| `journey-jiangnan`, `journey-sichuan`, `journey-hainan` (still), `journey-private` | Route cards |
+| `method` | Twelve Hours Method background |
+| `treat-acupuncture`, `treat-moxa` (still), `treat-herbs`, `treat-evening` | Treatment tiles |
+| `footer` | Footer banner |
+
+The library has no landscape footage of the actual bases yet, so the route cards use atmosphere shots.
 
 ## Before launch
 
-Prices, travel windows, group sizes, office locations and the contact address in `index.html` are placeholders.
+Product names, prices, routes and group sizes follow the December 2026 business plan. Still to confirm before launch:
+the contact address (`hello@sleepanda.com` in `index.html` and `js/main.js`), a real form endpoint, and the Terms and Privacy pages.

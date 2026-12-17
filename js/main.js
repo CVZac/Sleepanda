@@ -1,7 +1,7 @@
 (() => {
   const nav = document.getElementById('nav');
   const burger = document.getElementById('burger');
-  const CONTACT = 'concierge@sleepanda.com'; // TODO: replace with the live enquiry inbox / form endpoint
+  const CONTACT = 'hello@sleepanda.com'; // TODO: replace with the live enquiry inbox / form endpoint
 
   // Nav: solid once past the hero top
   const onScroll = () => nav.classList.toggle('is-solid', window.scrollY > 40);
@@ -29,6 +29,16 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     items.forEach(el => io.observe(el));
   } else items.forEach(el => el.classList.add('in'));
+
+  // Clips play only while on screen, and not at all for visitors who prefer reduced motion
+  const clips = document.querySelectorAll('video');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vo = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }), { rootMargin: '10% 0px' });
+    clips.forEach(v => vo.observe(v));
+  }
 
   document.querySelectorAll('.dot--lg').forEach((d, i) => d.style.setProperty('--i', i));
 
