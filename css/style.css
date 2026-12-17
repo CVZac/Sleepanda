@@ -49,8 +49,7 @@ ul { padding: 0; list-style: none; }
 /* ---------- hero ---------- */
 .hero { position: relative; height: 100svh; min-height: 40rem; display: grid; place-items: center; overflow: hidden; }
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: drift 2.4s var(--ease) both; }
-.hero__bg { object-position: 50% 60%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#091b20b3, #091b2059 45%, #091b2026 70%, #091b2080); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#091b2080, #091b2033 40%, #091b2033 70%, #091b20b3); }
 @keyframes drift { from { transform: scale(1.08); } }
 .hero__inner { position: relative; z-index: 1; text-align: center; padding: 0 1.25rem; display: grid; justify-items: center; }
 .hero__word {

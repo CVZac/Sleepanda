@@ -26,7 +26,7 @@ base name: `assets/video/<slot>.mp4` plus its poster `assets/img/<slot>.jpg`. To
 
 | Slot | Used for |
 | --- | --- |
-| `hero` (still) | Opening screen |
+| `hero` | Opening screen |
 | `prog-prelude`, `prog-signature`, `prog-deep` | The three programme lengths |
 | `about` | About section |
 | `journey-jiangnan`, `journey-sichuan`, `journey-hainan` (still), `journey-private` | Route cards |
