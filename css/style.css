@@ -156,13 +156,13 @@ ul { padding: 0; list-style: none; }
 .dest .intro { padding-bottom: 0; }
 .dest__lead { margin-top: 2.25rem; max-width: 38rem; }
 .map {
-  position: relative; width: min(100% - var(--pad) * 2, 72rem); margin: -1rem auto 0; aspect-ratio: var(--ratio);
-  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  position: relative; width: 100%; margin-top: -1rem; aspect-ratio: var(--ratio);
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
 }
 .map > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tick { position: absolute; font-size: .625rem; letter-spacing: .04em; color: #ffffff40; font-variant-numeric: tabular-nums; }
-.tick--lat { left: 0; top: var(--y); transform: translateY(-50%); }
+.tick--lat { left: var(--pad); top: var(--y); transform: translateY(-50%); }
 .tick--lon { bottom: 7%; left: var(--x); transform: translateX(-50%); }
 .dot {
   position: absolute; left: var(--x); top: var(--y); margin: -.1875rem 0 0 -.1875rem;
@@ -308,7 +308,7 @@ ul { padding: 0; list-style: none; }
   .step b { font-size: 2.25rem; }
   .step p { font-size: 1rem; }
 
-  .map { width: 100%; margin-top: 0; }
+  .map { width: 185%; margin: -1rem 0 0 -42.5%; }
   .dot i, .dot--lg i { font-size: .6875rem; left: .9rem; }
   .dot[data-left] i { left: auto; right: .9rem; }
   .dot[data-mleft] i { left: auto; right: -1.5rem; top: auto; bottom: 1.1rem; transform: none; }
