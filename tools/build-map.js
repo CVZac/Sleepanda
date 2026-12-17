@@ -9,10 +9,14 @@ const neighbours = require('./neighbours.json').filter(c => c.name !== 'Siachen 
 
 const PLACES = [
   { name: 'Hangzhou &amp; Moganshan', lon: 120.0, lat: 30.4, main: true, mleft: true },
-  { name: 'Chengdu &amp; Mount Qingcheng', lon: 103.8, lat: 30.8, main: true, left: true },
+  { name: 'Chengdu &amp; Mount Qingcheng', lon: 103.8, lat: 30.8, main: true, mwest: true },
   { name: 'Sanya &amp; Wuzhishan', lon: 109.5, lat: 18.5, main: true },
-  { name: 'Wudang', lon: 111.0, lat: 32.4, note: 'In reserve' },
-  { name: 'Wuyishan', lon: 118.0, lat: 27.7, note: 'In reserve' },
+  { name: 'Wudang', lon: 111.0, lat: 32.4, kind: 'res', note: 'In reserve', up: true },
+  { name: 'Wuyishan', lon: 118.0, lat: 27.7, kind: 'res', note: 'In reserve' },
+  // Extensions: added after a programme, not sleep bases (two of them are far above the 1,200 m limit)
+  { name: 'Lhasa', lon: 91.1, lat: 29.65, kind: 'ext', note: 'Tibet · 3,650 m', left: true },
+  { name: 'Hulunbuir Grasslands', lon: 119.8, lat: 49.2, kind: 'ext', note: 'Inner Mongolia · 650 m', mleft: true },
+  { name: 'Lijiang &amp; Shangri-La', lon: 100.0, lat: 27.3, kind: 'ext', note: 'Yunnan · 2,400–3,300 m', left: true },
 ];
 const HIGHLIGHT = ['330000', '510000', '460000']; // Zhejiang, Sichuan, Hainan
 const W = 1800, H = 960;          // full-bleed canvas
@@ -89,7 +93,7 @@ const pct = (v, t) => (v / t * 100).toFixed(2) + '%';
 const dots = PLACES.map(p => {
   const [x, y] = proj(p.lon, p.lat);
   const sub = p.note || `${p.lat.toFixed(1)}°N&ensp;${p.lon.toFixed(1)}°E`;
-  return `    <span class="dot${p.main ? ' dot--lg' : ''}" style="--x:${pct(x, W)};--y:${pct(y, H)}"${p.left ? ' data-left' : ''}${p.mleft ? ' data-mleft' : ''}><i>${p.name}<small>${sub}</small></i></span>`;
+  return `    <span class="dot${p.main ? ' dot--lg' : ''}${p.kind ? ' dot--' + p.kind : ''}" style="--x:${pct(x, W)};--y:${pct(y, H)}"${p.left ? ' data-left' : ''}${p.mleft ? ' data-mleft' : ''}${p.up ? ' data-up' : ''}${p.mwest ? ' data-mwest' : ''}${p.mbelow ? ' data-mbelow' : ''}><i>${p.name}<small>${sub}</small></i></span>`;
 });
 // where a parallel or meridian meets the left or bottom edge of the canvas
 const edge = (fn, target, axis, a, b) => { for (let i = 0; i < 40; i++) { const m = (a + b) / 2; (fn(m)[axis] < target) === (fn(a)[axis] < target) ? a = m : b = m; } return fn(a); };
@@ -103,6 +107,7 @@ const block = `<div class="map reveal" style="--ratio:${W} / ${H}" role="img" ar
     <img src="assets/img/china-map.svg" alt="" loading="lazy" width="${W}" height="${H}">
 ${ticks.join('\n')}
 ${dots.join('\n')}
+    <ul class="legend"><li class="legend--base">Sleep base</li><li class="legend--ext">Extension</li><li class="legend--res">In reserve</li></ul>
   </div>`;
 html = html.replace(/<div class="map reveal"[\s\S]*?\n  <\/div>/, block);
 fs.writeFileSync(file, html);

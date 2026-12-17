@@ -180,6 +180,15 @@ ul { padding: 0; list-style: none; }
 .dot i::before { content: ""; position: absolute; right: calc(100% + .3rem); top: 50%; width: .55rem; height: 1px; background: var(--w40); }
 .dot--lg i { color: var(--w); font-size: .9375rem; }
 .dot small { font-size: .625rem; font-weight: 400; letter-spacing: .04em; color: var(--w40); font-variant-numeric: tabular-nums; }
+.dot[data-up] i { top: auto; bottom: .7rem; left: .9rem; transform: none; }
+.dot[data-up] i::before { display: none; }
+.dot--ext { background: var(--bg); box-shadow: 0 0 0 1.5px var(--w), 0 0 1.25rem .35rem #ffffff26; }
+.dot--ext i { color: var(--w); }
+.legend { position: absolute; right: var(--pad); bottom: 13%; display: grid; gap: .5rem; font-size: .75rem; color: var(--w60); letter-spacing: -.1px; }
+.legend li { display: flex; align-items: center; gap: .6rem; }
+.legend li::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.legend .legend--ext::before { background: var(--bg); box-shadow: 0 0 0 1.5px var(--w); }
+.legend .legend--res::before { width: .3rem; height: .3rem; margin: 0 .1rem; }
 .dot[data-left] i { left: auto; right: 1.4rem; text-align: right; }
 .dot[data-left] i::before { right: auto; left: calc(100% + .3rem); }
 
@@ -312,7 +321,9 @@ ul { padding: 0; list-style: none; }
   .dot i, .dot--lg i { font-size: .6875rem; left: .9rem; }
   .dot[data-left] i { left: auto; right: .9rem; }
   .dot[data-mleft] i { left: auto; right: -1.5rem; top: auto; bottom: 1.1rem; transform: none; }
-  .dot i::before, .dot small, .tick, .dot:not(.dot--lg) i { display: none; }
+  .dot i::before, .dot small, .tick, .dot--res i { display: none; }
+  .dot[data-mwest] i { left: auto; right: 0; top: auto; bottom: 1.1rem; transform: none; }
+  .legend { right: auto; left: calc(23% + var(--pad)); bottom: 12%; font-size: .6875rem; }
 
   .how { grid-template-columns: 1fr 1fr; gap: 3rem 1.25rem; }
   .how__icon { margin-bottom: 2.5rem; }
